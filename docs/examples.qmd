@@ -80,7 +80,7 @@ The two shortcodes are not interchangeable.
 
 None of the calls in this section run on this page, because each one writes a message the build would report.
 
-A call with no argument gives two messages and renders nothing:
+A call with no argument gives one message and renders nothing:
 
 ```markdown
 {{{< lua-env >}}}
@@ -88,7 +88,6 @@ A call with no argument gives two messages and renders nothing:
 
 ```text
 (E) [lua-env] The "lua-env" shortcode needs its "variable" argument.
-(W) [lua-env] No variable name provided.
 ```
 
 A path whose last part is absent gives one warning and renders nothing:
