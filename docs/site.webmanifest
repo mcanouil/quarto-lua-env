@@ -1,0 +1,21 @@
+{
+  "name": "Lua Env",
+  "description": "lua-env is an extension for Quarto to provide access to LUA objects as metadata.",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/quarto-lua-env/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/quarto-lua-env/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#101216",
+  "background_color": "#101216",
+  "display": "standalone",
+  "start_url": "/quarto-lua-env/"
+}
