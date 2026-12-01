@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Report a `lua-env` shortcode with no variable name once. The schema check already reports it, so the extension no longer adds a second warning.
+
 ## 2.0.0 (2026-09-23)
 
 ### New Features
