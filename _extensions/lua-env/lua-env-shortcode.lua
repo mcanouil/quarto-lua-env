@@ -31,10 +31,12 @@ local checker = check.new(schema, EXTENSION_NAME)
 
 return {
   ['lua-env'] = function(args, kwargs, meta)
-    checker:call('lua-env', args, kwargs)
+    local ok = checker:call('lua-env', args, kwargs)
 
     if #args == 0 then
-      log.log_warning(EXTENSION_NAME, 'No variable name provided.')
+      if ok then
+        log.log_warning(EXTENSION_NAME, 'No variable name provided.')
+      end
       return pandoc.Null()
     end
 
