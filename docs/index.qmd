@@ -6,24 +6,45 @@ authors:
   - name: "Mickaël CANOUIL, _Ph.D._"
     orcid: "0000-0002-3396-4549"
     url: "https://mickael.canouil.fr"
+page-layout: full
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-Quarto and Pandoc keep a good deal of state about a render: which format is being written, which file is being read, which version is running, what the reader and writer options are.
-All of it is reachable from a Lua filter, and none of it from the document you are writing.
+::: {.atelier-landing}
 
-`lua-env` copies that state into the document's metadata.
-Once it has run, a value from the render environment can be printed with a shortcode, the same way any other metadata is, and optionally written out as JSON.
+::: {.atelier-hero .centred}
 
-## Installation
+::: {.atelier-hero-text}
 
-```bash
+[Quarto shortcode and filter]{.atelier-eyebrow}
+
+# Lua Environment
+
+[The Pandoc and Quarto Lua objects, as document metadata.]{.atelier-lead}
+
+::: {.atelier-actions}
+
+[Get started](#quick-start){.btn .btn-primary .btn-lg}
+[See the examples](examples.qmd){.btn .btn-outline-primary .btn-lg}
+
+:::
+
+::: {.panel-tabset}
+
+## Terminal
+
+```{.bash filename="Terminal"}
 quarto add {{< var extension.reference >}}
 ```
 
 This will install the extension under the `_extensions` subdirectory.
 If you are using version control, you will want to check in this directory.
 
-Or install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wizard):
+## Quarto Wizard
+
+Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wizard):
 
 ::: {.btn-group role="group" aria-label="Quarto Wizard installer options"}
 
@@ -32,6 +53,20 @@ Or install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto
 [VSCodium](vscodium://mcanouil.quarto-wizard/install?repo={{< var extension.wizard-reference >}}){.btn .btn-outline-primary title="Install {{< var extension.reference >}} in VSCodium using the Quarto Wizard extension."}
 
 :::
+
+:::
+
+:::
+
+:::
+
+:::
+
+Quarto and Pandoc keep a good deal of state about a render: which format is being written, which file is being read, which version is running, what the reader and writer options are.
+All of it is reachable from a Lua filter, and none of it from the document you are writing.
+
+`lua-env` copies that state into the document's metadata.
+Once it has run, a value from the render environment can be printed with a shortcode, the same way any other metadata is, and optionally written out as JSON.
 
 ## Quick start
 
