@@ -1,0 +1,12 @@
+---
+title: "JSON export, enabled"
+extensions:
+  lua-env:
+    json: true
+    json-file: "enabled-json.json"
+format: html
+filters:
+  - lua-env
+---
+
+The file is exported.
