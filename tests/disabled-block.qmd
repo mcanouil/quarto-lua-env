@@ -1,0 +1,15 @@
+---
+title: "Shortcode in block context, disabled"
+extensions:
+  lua-env:
+    enabled: false
+format: html
+filters:
+  - lua-env
+---
+
+Before.
+
+{{< lua-env quarto.version >}}
+
+After.

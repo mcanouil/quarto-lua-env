@@ -1,0 +1,13 @@
+---
+title: "JSON export, disabled"
+extensions:
+  lua-env:
+    enabled: false
+    json: true
+    json-file: "disabled-json.json"
+format: html
+filters:
+  - lua-env
+---
+
+Nothing is exported.

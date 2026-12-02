@@ -1,0 +1,6 @@
+/.quarto/
+/_extensions/
+/_site/
+**/*.quarto_ipynb
+/enabled-json.json
+/disabled-json.json

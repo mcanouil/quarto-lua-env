@@ -1,0 +1,8 @@
+---
+title: "Shortcode in inline context, enabled"
+format: html
+filters:
+  - lua-env
+---
+
+Before {{< lua-env pandoc.FORMAT >}} after.

@@ -20,10 +20,10 @@ local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/sche
 --- two vendored sources stay independent of where the other was placed.
 ---
 --- The extension contributes both a filter and a shortcode, in two files, so
---- the check is split across them. The configuration check runs from the first
---- `Meta` pass of this filter, because the filter always runs, it is handed the
---- metadata, and it runs before Quarto expands the shortcodes. The shortcode
---- file checks the calls.
+--- the check is split across them. `check.guard` checks the configuration
+--- from the first `Meta` pass of this filter, because the filter always runs,
+--- it is handed the metadata, and it runs before Quarto expands the shortcodes.
+--- The shortcode file checks the calls.
 ---
 --- A schema that cannot be read is reported by the module as an error and the
 --- render carries on: a configuration file must not stop a document.
@@ -186,8 +186,6 @@ end
 --- @param meta table The document metadata table
 --- @return table The metadata table
 local function get_configuration(meta)
-  checker:options(meta)
-
   -- Reset module-level state per document to avoid cross-document leakage in batch renders.
   json_file = nil
   include_paths = nil
@@ -282,7 +280,9 @@ end
 --- Defines the order of filter execution:
 --- 1. Get configuration from metadata
 --- 2. Populate lua-env metadata and export to JSON if configured
-return {
+--- `check.guard` checks the document options once and skips both passes when
+--- `extensions.lua-env.enabled` is false.
+return check.guard(checker, {
   { Meta = get_configuration },
   { Meta = populate_lua_env }
-}
+})

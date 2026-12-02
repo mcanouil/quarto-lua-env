@@ -29,34 +29,38 @@ local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/sche
 --- render carries on: a configuration file must not stop a document.
 local checker = check.new(schema, EXTENSION_NAME)
 
-return {
-  ['lua-env'] = function(args, kwargs, meta)
-    local ok = checker:call('lua-env', args, kwargs)
+local function lua_env(args, kwargs, meta)
+  local ok = checker:call('lua-env', args, kwargs)
 
-    if #args == 0 then
-      if ok then
-        log.log_warning(EXTENSION_NAME, 'No variable name provided.')
-      end
-      return pandoc.Null()
+  if #args == 0 then
+    if ok then
+      log.log_warning(EXTENSION_NAME, 'No variable name provided.')
     end
-
-    if not meta['lua-env'] then
-      log.log_warning(EXTENSION_NAME, 'No lua-env metadata found.')
-      return pandoc.Null()
-    end
-
-    local var_name = str.stringify(pandoc.Span(args[1]))
-    local value = pdoc.get_value(str.split(var_name, '.'), meta['lua-env'])
-
-    if not value then
-      log.log_warning(EXTENSION_NAME, 'Variable \'' .. var_name .. '\' not found in lua-env metadata.')
-      return pandoc.Null()
-    end
-
-    if args[1] == 'quarto.version' and type(value) == 'table' then
-      return table.concat(value, '.')
-    else
-      return value
-    end
+    return pandoc.Null()
   end
+
+  if not meta['lua-env'] then
+    log.log_warning(EXTENSION_NAME, 'No lua-env metadata found.')
+    return pandoc.Null()
+  end
+
+  local var_name = str.stringify(pandoc.Span(args[1]))
+  local value = pdoc.get_value(str.split(var_name, '.'), meta['lua-env'])
+
+  if not value then
+    log.log_warning(EXTENSION_NAME, 'Variable \'' .. var_name .. '\' not found in lua-env metadata.')
+    return pandoc.Null()
+  end
+
+  if args[1] == 'quarto.version' and type(value) == 'table' then
+    return table.concat(value, '.')
+  else
+    return value
+  end
+end
+
+--- `check.shortcode` checks the document options once and renders nothing when
+--- `extensions.lua-env.enabled` is false.
+return {
+  ['lua-env'] = check.shortcode(checker, lua_env)
 }
