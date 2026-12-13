@@ -29,19 +29,29 @@ local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/sche
 --- render carries on: a configuration file must not stop a document.
 local checker = check.new(schema, EXTENSION_NAME)
 
-local function lua_env(args, kwargs, meta)
+--- A shortcode alone in its paragraph runs in block context, where empty
+--- inlines leave an empty paragraph, so one empty `Plain` is returned there.
+--- @param context string|nil The context of the call
+local function nothing(context)
+  if context == 'block' then
+    return pandoc.Blocks({ pandoc.Plain({}) })
+  end
+  return pandoc.Inlines({})
+end
+
+local function lua_env(args, kwargs, meta, _, context)
   local ok = checker:call('lua-env', args, kwargs)
 
   if #args == 0 then
     if ok then
       log.log_warning(EXTENSION_NAME, 'No variable name provided.')
     end
-    return {}
+    return nothing(context)
   end
 
   if not meta['lua-env'] then
     log.log_warning(EXTENSION_NAME, 'No lua-env metadata found.')
-    return {}
+    return nothing(context)
   end
 
   local var_name = str.stringify(pandoc.Span(args[1]))
@@ -49,7 +59,7 @@ local function lua_env(args, kwargs, meta)
 
   if not value then
     log.log_warning(EXTENSION_NAME, 'Variable \'' .. var_name .. '\' not found in lua-env metadata.')
-    return {}
+    return nothing(context)
   end
 
   if args[1] == 'quarto.version' and type(value) == 'table' then
