@@ -10,6 +10,7 @@ local EXTENSION_NAME = 'lua-env'
 local str = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/string.lua'):gsub('%.lua$', ''))
 local log = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/logging.lua'):gsub('%.lua$', ''))
 local pdoc = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/pandoc-helpers.lua'):gsub('%.lua$', ''))
+local engine = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/engine.lua'):gsub('%.lua$', ''))
 local schema = require(quarto.utils.resolve_path('_vendor/quarto-wizard/schema.lua'):gsub('%.lua$', ''))
 local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/schema-check.lua'):gsub('%.lua$', ''))
 
@@ -222,6 +223,9 @@ local function get_values(obj)
   if not pdoc.is_object_empty(obj) then
     if not pdoc.is_type_simple(obj) and not pdoc.is_function_userdata(obj) then
       for k, v in pairs(obj) do
+        if pandoc.utils.type(v) == 'Version' then
+          v = engine.version_list(v)
+        end
         if not pdoc.is_object_empty(v) then
           if not pdoc.is_type_simple(v) and not pdoc.is_function_userdata(v) then
             local values_array_temp = get_values(v)

@@ -1,0 +1,12 @@
+---
+title: "Shortcode without arguments"
+format: html
+filters:
+  - lua-env
+---
+
+Before marker.
+
+{{< lua-env >}}
+
+After marker.

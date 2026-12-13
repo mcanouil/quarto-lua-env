@@ -36,12 +36,12 @@ local function lua_env(args, kwargs, meta)
     if ok then
       log.log_warning(EXTENSION_NAME, 'No variable name provided.')
     end
-    return pandoc.Null()
+    return {}
   end
 
   if not meta['lua-env'] then
     log.log_warning(EXTENSION_NAME, 'No lua-env metadata found.')
-    return pandoc.Null()
+    return {}
   end
 
   local var_name = str.stringify(pandoc.Span(args[1]))
@@ -49,7 +49,7 @@ local function lua_env(args, kwargs, meta)
 
   if not value then
     log.log_warning(EXTENSION_NAME, 'Variable \'' .. var_name .. '\' not found in lua-env metadata.')
-    return pandoc.Null()
+    return {}
   end
 
   if args[1] == 'quarto.version' and type(value) == 'table' then

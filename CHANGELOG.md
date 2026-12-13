@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Render under Quarto 2, which gives `quarto.version` as a version object.
+
 ## 2.1.0 (2026-12-02)
 
 - feat: Add the `enabled` option to turn the extension off on a page.
