@@ -3,9 +3,12 @@ sources:
   quarto-lua-modules:
     origin: "https://github.com/mcanouil/quarto-lua-modules"
     fetch: "{origin}/releases/download/{version}/{file}"
-    version: "2.18.0"
+    version: "2.20.0"
     licence: MIT
     files:
+      engine.lua:
+        sha256: "11f6893ce2d56813be73aaa74fc4f0d5855c6d4d358dfc1776108db21f7206f6"
+        runtime: any
       logging.lua:
         sha256: "5d99ceb89c813fbe4491310e42b4a4cff62e11dda42f01b4f61f969aa58e0706"
         runtime: any
