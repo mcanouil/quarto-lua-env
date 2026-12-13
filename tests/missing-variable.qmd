@@ -1,0 +1,12 @@
+---
+title: "Shortcode with a variable that does not exist"
+format: html
+filters:
+  - lua-env
+---
+
+Before marker.
+
+{{< lua-env quarto.nope >}}
+
+After marker.

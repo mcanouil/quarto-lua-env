@@ -1,0 +1,8 @@
+---
+title: "Quarto version through the meta shortcode"
+format: html
+filters:
+  - lua-env
+---
+
+Version: {{< meta lua-env.quarto.version >}}

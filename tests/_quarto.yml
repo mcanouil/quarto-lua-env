@@ -8,3 +8,5 @@ project:
     - disabled-inline.qmd
     - enabled-json.qmd
     - disabled-json.qmd
+    - missing-variable.qmd
+    - meta-version.qmd

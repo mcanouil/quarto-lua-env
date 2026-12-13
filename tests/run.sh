@@ -6,7 +6,15 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 rsync -a --delete ../_extensions/ _extensions/
 rm -f enabled-json.json disabled-json.json
+rm -rf _site/no-arguments.html _site/no-arguments_files
 QUARTO_SCHEMA_STRICT=1 quarto render . --quiet
+# The call without arguments breaks the schema on purpose, so strict mode would stop it.
+quarto render no-arguments.qmd --quiet
+[ ! -e no-arguments.html ] || mv no-arguments.html _site/no-arguments.html
+if [ -d no-arguments_files ]; then
+  rm -rf _site/no-arguments_files
+  mv no-arguments_files _site/no-arguments_files
+fi
 
 failures=0
 fail() {
@@ -29,6 +37,17 @@ grep -q '<p>After.</p>' _site/disabled-block.html || fail "disabled-block: follo
 # The switch controls the JSON export too.
 [ -e enabled-json.json ] || fail "enabled-json: file not exported"
 [ -e disabled-json.json ] && fail "disabled-json: file exported"
+
+# A variable that does not exist, or a call without arguments, leaves the text around it alone.
+for file in missing-variable no-arguments; do
+  grep -q 'Before marker' "_site/${file}.html" || fail "${file}: text before the call lost"
+  grep -q 'After marker' "_site/${file}.html" || fail "${file}: text after the call lost"
+  grep -q '?lua-env' "_site/${file}.html" && fail "${file}: placeholder left behind"
+  grep -q '<p></p>' "_site/${file}.html" && fail "${file}: empty paragraph left behind"
+done
+
+# The page with the version in the meta shortcode renders without aborting.
+[ -e _site/meta-version.html ] || fail "meta-version: page not rendered"
 
 [ "${failures}" -eq 0 ] && echo "OK"
 exit "${failures}"
