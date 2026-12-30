@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.1.1 (2026-12-30)
+
 - fix: Render under Quarto 2, which gives `quarto.version` as a version object.
 
 ## 2.1.0 (2026-12-02)
