@@ -179,7 +179,7 @@ local function export_to_json(metadata, filepath)
     file:close()
     log.log_output(EXTENSION_NAME, 'Exported metadata to: ' .. filepath)
   else
-    log.log_error(EXTENSION_NAME, 'Failed to write JSON file: ' .. (err or 'unknown error'))
+    log.log_warning(EXTENSION_NAME, 'Failed to write JSON file: ' .. (err or 'unknown error'))
   end
 end
 
