@@ -22,6 +22,18 @@ fail() {
   failures=$((failures + 1))
 }
 
+# A JSON export that cannot be written warns, and the page is still written.
+rm -rf _site/failed-json.html _site/failed-json_files
+if log=$(quarto render failed-json.qmd 2>&1); then
+  grep -q '(W).*Failed to write JSON file' <<<"${log}" || fail "failed-json: no warning for the export"
+  mv failed-json.html _site/failed-json.html
+  if [ -d failed-json_files ]; then
+    mv failed-json_files _site/failed-json_files
+  fi
+else
+  fail "failed-json: render stopped"
+fi
+
 # A page with the switch on prints the value.
 grep -q 'Before html after' _site/enabled-inline.html || fail "enabled-inline: value missing"
 grep -Eq '<p>[0-9]+\.[0-9]+' _site/enabled-block.html || fail "enabled-block: value missing"

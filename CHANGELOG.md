@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A wrong option, or a JSON export that cannot be written, no longer stops a Quarto 2 build. Both versions now show a warning and write the page.
+
 ## 2.1.1 (2026-12-30)
 
 - fix: Render under Quarto 2, which gives `quarto.version` as a version object.

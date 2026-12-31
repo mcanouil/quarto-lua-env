@@ -1,0 +1,14 @@
+---
+title: "JSON export to a folder that does not exist"
+extensions:
+  lua-env:
+    json: true
+    json-file: "missing-folder/failed.json"
+format: html
+filters:
+  - lua-env
+---
+
+Before marker.
+
+After marker.
